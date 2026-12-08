@@ -1,186 +1,75 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Презентак — Бесплатные презентации и дизайн на заказ</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
-    header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 40px 20px;
-      text-align: center;
-    }
-    .badge {
-      display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa;
-      padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 14px;
-    }
-    h1 { font-size: 36px; font-weight: 800; margin-bottom: 10px; }
-    header p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; font-size: 16px; }
-    .tg-btn {
-      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-      padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: 0.2s;
-    }
-    .tg-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.container { max-width: 1050px; margin: 36px auto; padding: 0 20px; }
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
 
-    .container { max-width: 1050px; margin: 36px auto; padding: 0 20px; }
-    .section-title { font-size: 24px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+  transition: 0.2s; position: relative;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+.tag { background: #334155; color: #e2e8f0; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 600; }
+.slides-count { color: #60a5fa; font-size: 13px; font-weight: 700; }
+.card h3 { font-size: 19px; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.download-btn {
+  display: block; text-align: center; background: #0f172a; color: #fff;
+  border: 1px solid var(--border); text-decoration: none; padding: 11px;
+  border-radius: 10px; font-weight: 600; font-size: 14px; transition: 0.2s;
+}
+.download-btn:hover { background: var(--accent); border-color: var(--accent); }
+.del-btn {
+  display: none; margin-top: 10px; background: rgba(239, 68, 68, 0.15); color: #fca5a5;
+  border: 1px solid var(--danger); padding: 8px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+body.admin-mode .del-btn { display: block; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: 0.2s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .tag { background: #334155; color: #e2e8f0; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 600; }
-    .slides-count { color: #60a5fa; font-size: 13px; font-weight: 700; }
-    .card h3 { font-size: 19px; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .download-btn {
-      display: block; text-align: center; background: #0f172a; color: #fff;
-      border: 1px solid var(--border); text-decoration: none; padding: 11px;
-      border-radius: 10px; font-weight: 600; font-size: 14px; transition: 0.2s;
-    }
-    .download-btn:hover { background: var(--accent); border-color: var(--accent); }
+.admin-toggle {
+  position: fixed; bottom: 16px; right: 16px; background: var(--card); color: var(--muted);
+  border: 1px solid var(--border); border-radius: 50%; width: 44px; height: 44px;
+  cursor: pointer; font-size: 20px; z-index: 100;
+}
+.admin-panel {
+  display: none; background: #1e293b; border: 2px solid var(--accent);
+  border-radius: 16px; padding: 24px; margin-top: 40px;
+}
+.admin-panel.open { display: block; }
+.admin-panel h2 { margin-bottom: 14px; font-size: 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+input, textarea {
+  width: 100%; background: #0f172a; border: 1px solid var(--border); color: #fff;
+  padding: 11px 14px; border-radius: 10px; font-size: 14px;
+}
+.token-box { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.token-box label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.pub-btn {
+  background: #10b981; color: #fff; border: none; padding: 13px 22px;
+  border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 12px; width: 100%;
+}
+.pub-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.status { margin-top: 12px; font-size: 14px; font-weight: 600; color: #38bdf8; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
 
-    /* Скрытая панель только для тебя */
-    .admin-toggle {
-      position: fixed; bottom: 16px; right: 16px; background: var(--card); color: var(--muted);
-      border: 1px solid var(--border); border-radius: 50%; width: 42px; height: 42px;
-      cursor: pointer; font-size: 18px;
-    }
-    .admin-panel {
-      display: none; background: #1e293b; border: 2px solid var(--accent);
-      border-radius: 16px; padding: 24px; margin-top: 40px;
-    }
-    .admin-panel.open { display: block; }
-    .admin-panel h2 { margin-bottom: 14px; font-size: 20px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    input, textarea {
-      width: 100%; background: #0f172a; border: 1px solid var(--border); color: #fff;
-      padding: 10px 14px; border-radius: 10px; font-size: 14px;
-    }
-    .gen-btn {
-      background: #10b981; color: #fff; border: none; padding: 12px 20px;
-      border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px;
-    }
-    pre {
-      background: #020617; color: #38bdf8; padding: 14px; border-radius: 10px;
-      overflow-x: auto; font-size: 13px; margin-top: 14px; border: 1px solid var(--border);
-    }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="badge">📊 Бесплатная библиотека шаблонов и готовых работ</div>
-    <h1>Презентак</h1>
-    <p>Скачивай готовые аккуратные презентации бесплатно для учёбы и проектов. Нужна индивидуальная презентация по твоей теме за 10 BYN? Заказывай в Telegram!</p>
-    <a class="tg-btn" href="https://t.me" target="_blank">Заказать презентацию в Telegram →</a>
-  </header>
-
-  <div class="container">
-    <div class="section-title">📂 Доступные презентации в общем доступе</div>
-    <div class="grid" id="cardsGrid"></div>
-
-    <!-- Скрытая панель генератора карточки (видна только при нажатии на ⚙️) -->
-    <div class="admin-panel" id="adminPanel">
-      <h2>🔐 Панель автора: добавить новую презентацию</h2>
-      <div class="form-grid">
-        <input type="text" id="pTitle" placeholder="Название (например: Строение клетки)">
-        <input type="number" id="pSlides" placeholder="Количество слайдов (например: 8)">
-        <input type="text" id="pTag" placeholder="Предмет / Тема (например: Биология)">
-        <input type="text" id="pLink" placeholder="Ссылка на скачивание (Google Диск / Яндекс Диск)">
-      </div>
-      <textarea id="pDesc" rows="2" placeholder="Короткое описание презентации..."></textarea>
-      <button class="gen-btn" onclick="generateCode()">Сгенерировать код новой карточки</button>
-      <pre id="codeOutput">Заполни поля выше и нажми кнопку — здесь появится строка кода для вставки в массив presentations.</pre>
-    </div>
+<div class="admin-panel" id="adminPanel">
+  <h2>🔐 Добавить презентацию прямо на сайт</h2>
+  <div class="token-box">
+    <label>Твой GitHub Token (вводится один раз, сохраняется только в твоём браузере):</label>
+    <input type="password" id="ghToken" placeholder="Вставь github_pat_... сюда">
   </div>
+  <div class="form-grid">
+    <input type="text" id="pTitle" placeholder="Название (например: Строение клетки)">
+    <input type="number" id="pSlides" placeholder="Количество слайдов (например: 8)">
+    <input type="text" id="pTag" placeholder="Предмет / Тема (например: Биология)">
+    <input type="text" id="pLink" placeholder="Ссылка на файл (Google Диск / Яндекс Диск)">
+  </div>
+  <textarea id="pDesc" rows="2" placeholder="Короткое описание презентации..."></textarea>
+  <button class="pub-btn" id="pubBtn" onclick="publishPresentation()">🚀 Выложить презентацию на сайт</button>
+  <div class="status" id="statusText"></div>
+</div>
 
-  <button class="admin-toggle" title="Панель автора" onclick="toggleAdmin()">⚙️</button>
-
-  <script>
-    // =========================================================================
-    // 👇 ТВОЙ СПИСОК ПРЕЗЕНТАЦИЙ (ДОБАВЛЯЕШЬ И РЕДАКТИРУЕШЬ ТОЛЬКО ТЫ) 👇
-    // =========================================================================
-    const presentations = [
-      {
-        title: "Солнечная система и планеты",
-        slides: 8,
-        tag: "Астрономия",
-        desc: "Современный тёмный дизайн, инфографика по всем планетам и краткие тезисы без лишнего текста.",
-        link: "https://t.me"
-      },
-      {
-        title: "История Беларуси: архитектура замков",
-        slides: 10,
-        tag: "История",
-        desc: "Аккуратные слайды про Мирский и Несвижский замки с качественными иллюстрациями.",
-        link: "https://t.me"
-      }
-    ];
-    // =========================================================================
-
-    const grid = document.getElementById("cardsGrid");
-    presentations.forEach(item => {
-      grid.innerHTML += `
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag">${item.tag}</span>
-              <span class="slides-count">${item.slides} слайдов</span>
-            </div>
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <a class="download-btn" href="${item.link}" target="_blank">Скачать презентацию (.pptx / .pdf)</a>
-        </div>
-      `;
-    });
-
-    function toggleAdmin() {
-      const panel = document.getElementById("adminPanel");
-      if (!panel.classList.contains("open")) {
-        const pass = prompt("Введи пароль автора:");
-        if (pass === "2012") { // Можешь поменять "2012" на свой любой пароль
-          panel.classList.add("open");
-        } else if (pass !== null) {
-          alert("Неверный пароль");
-        }
-      } else {
-        panel.classList.remove("open");
-      }
-    }
-
-    function generateCode() {
-      const title = document.getElementById("pTitle").value.trim() || "Новая презентация";
-      const slides = Number(document.getElementById("pSlides").value) || 8;
-      const tag = document.getElementById("pTag").value.trim() || "Общее";
-      const link = document.getElementById("pLink").value.trim() || "https://t.me";
-      const desc = document.getElementById("pDesc").value.trim() || "Готовая презентация в едином стиле.";
-
-      const snippet = `      {\n        title: "${title.replace(/"/g, '\\"')}",\n        slides: ${slides},\n        tag: "${tag.replace(/"/g, '\\"')}",\n        desc: "${desc.replace(/"/g, '\\"')}",\n        link: "${link}"\n      },`;
-      document.getElementById("codeOutput").textContent = snippet;
-    }
-  </script>
-</body>
-</html>
+<button class="admin-toggle" title="Панель автора" onclick="toggleAdmin()">⚙️</button>
